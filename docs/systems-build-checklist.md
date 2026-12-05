@@ -1,5 +1,21 @@
 # Systems Build Checklist
 
+Automated items are enforced by `.github/workflows/systems-checklist.yml` through `build/ci/systems-checklist.sh`. Items that require deployment context, security review, or product decisions remain manual.
+
+## Automated repository checks
+
+- [x] Whitespace errors are rejected
+- [x] Changed Go files must be formatted with `gofmt`
+- [x] Relative Markdown links must resolve
+- [x] Obvious committed private keys and seed phrases are rejected
+- [x] Unresolved merge-conflict markers are rejected
+
+Run the same checks locally:
+
+```sh
+bash build/ci/systems-checklist.sh
+```
+
 ## Build
 
 - [ ] Existing Makefile targets still work
@@ -18,7 +34,8 @@
 
 - [ ] HTTPS deployment is supported
 - [ ] Client code contains no secrets
-- [ ] Links are valid
+- [x] Relative documentation links are valid
+- [ ] External links are valid
 - [ ] Browser security headers are reviewed
 
 ## Payments and value
