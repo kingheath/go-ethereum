@@ -1,0 +1,34 @@
+name: Systems checklist
+
+on:
+  push:
+    branches:
+      - master
+      - copilot/systems-build-guide
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checklist:
+    name: Repository checklist
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Run automated checklist
+        env:
+          CHECK_BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: bash build/ci/systems-checklist.sh
